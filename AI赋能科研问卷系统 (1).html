@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经济片 AI赋能科研范式转型院内调查问卷</title>
+    <style>
+        :root {
+            --color-primary: #2180a8;
+            --color-primary-hover: #1a6580;
+            --color-secondary: rgba(33, 128, 168, 0.08);
+            --color-bg: #f5f5f5;
+            --color-surface: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-secondary: #666;
+            --color-border: #e0e0e0;
+            --color-success: #4caf50;
+            --color-error: #f44336;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --radius-base: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: var(--space-16);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            padding: var(--space-24);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--space-16);
+        }
+
+        .header h1 {
+            margin: 0 0 var(--space-8) 0;
+            font-size: 24px;
+            color: var(--color-primary);
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .preamble {
+            background-color: var(--color-secondary);
+            padding: var(--space-16);
+            border-left: 4px solid var(--color-primary);
+            margin-bottom: var(--space-24);
+            border-radius: var(--radius-base);
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+
+        .preamble p {
+            margin: 0;
+        }
+
+        .progress-container {
+            margin-bottom: var(--space-24);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-top: var(--space-8);
+            text-align: right;
+        }
+
+        .section {
+            margin-bottom: var(--space-24);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-8);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .question-group {
+            margin-bottom: var(--space-24);
+            padding: var(--space-16);
+            background-color: #fafafa;
+            border-radius: var(--radius-base);
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .question-label {
+            font-weight: 600;
+            margin-bottom: var(--space-12);
+            display: flex;
+            align-items: center;
+        }
+
+        .question-label span {
+            font-size: 12px;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: var(--space-8);
+            font-weight: 400;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-top: 4px;
+            margin-right: var(--space-12);
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .option input[type="text"],
+        .option input[type="number"],
+        .option textarea {
+            margin-top: var(--space-8);
+            width: 100%;
+            max-width: 100%;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            padding: var(--space-8) var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(33, 128, 168, 0.1);
+        }
+
+        /* 矩阵题样式 */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-12);
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .matrix-table th {
+            background-color: var(--color-secondary);
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .matrix-table td:first-child {
+            text-align: left;
+            background-color: #fafafa;
+            font-weight: 500;
+        }
+
+        .matrix-table input[type="radio"],
+        .matrix-table input[type="text"] {
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* 排序题样式 */
+        .ranking-container {
+            background-color: #fafafa;
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            gap: var(--space-12);
+        }
+
+        .ranking-item input {
+            width: 50px;
+            text-align: center;
+        }
+
+        /* 量表样式 */
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+
+        .likert-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .likert-item input {
+            width: 100%;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .likert-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-top: var(--space-8);
+        }
+
+        /* 按钮样式 */
+        .button-group {
+            display: flex;
+            gap: var(--space-12);
+            margin-top: var(--space-24);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: var(--space-12) var(--space-24);
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 128, 168, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-border);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 分享模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-base);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--color-primary);
+        }
+
+        .qr-code-container {
+            margin: var(--space-24) 0;
+        }
+
+        .qr-code-container img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+        }
+
+        .copy-button {
+            margin-top: var(--space-16);
+            width: 100%;
+        }
+
+        .success-message {
+            background-color: var(--color-success);
+            color: white;
+            padding: var(--space-12) var(--space-16);
+            border-radius: var(--radius-base);
+            margin-top: var(--space-16);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* 错误提示 */
+        .error-message {
+            background-color: var(--color-error);
+            color: white;
+            padding: var(--space-12) var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-16);
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .matrix-table {
+                font-size: 12px;
+            }
+
+            .matrix-table th,
+            .matrix-table td {
+                padding: 8px 4px;
+            }
+
+            .likert-scale {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: var(--space-8);
+            }
+
+            .container {
+                padding: var(--space-12);
+            }
+
+            .question-group {
+                padding: var(--space-12);
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .preamble {
+                font-size: 14px;
+                padding: var(--space-12);
+            }
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .admin-link a {
+            display: inline-block;
+            background-color: rgba(33, 128, 168, 0.1);
+            color: var(--color-primary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-decoration: none;
+            border: 1px solid var(--color-primary);
+            transition: all 0.2s;
+        }
+
+        .admin-link a:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI赋能科研范式转型</h1>
+            <p>经济片院内调查问卷</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+
+        <div class="preamble">
+            <p>🌟 <strong>致亲爱的研究员同仁：</strong></p>
+            <p>感谢您拨冗填写本份问卷。为了更好地理解AI工具如何赋能我们的科研工作，推动研究范式的创新升级，我们诚恳地邀请您分享您在AI使用中的真实经历、痛点与建议。您的每一个回答都将帮助我们优化院内的AI赋能机制，共同探索科研的未来可能。您的参与本身就是对学术进步的贡献。
+            </p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">0/25</span> 已完成
+            </div>
+        </div>
+
+        <form id="surveyForm">
+            <!-- A. 基础画像与AI使用分层 -->
+            <div class="section">
+                <div class="section-title">A. 基础画像与AI使用分层</div>
+
+                <!-- Q1 -->
+                <div class="question-group">
+                    <label class="question-label">Q1. 您所在研究所/中心<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q1" value="经济研究所" id="q1_1" required>
+                            <label for="q1_1">经济研究所</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="农村发展研究所" id="q1_2">
+                            <label for="q1_2">农村发展研究所</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="世界经济研究所" id="q1_3">
+                            <label for="q1_3">世界经济研究所</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="财贸研究所" id="q1_4">
+                            <label for="q1_4">财贸研究所</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" value="中国式现代化研究院" id="q1_5">
+                            <label for="q1_5">中国式现代化研究院</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-group">
+                    <label class="question-label">Q2. 您的职称<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q2" value="研究员" id="q2_1" required>
+                            <label for="q2_1">研究员</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="副研究员" id="q2_2">
+                            <label for="q2_2">副研究员</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="助理研究员" id="q2_3">
+                            <label for="q2_3">助理研究员</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" value="管理及其他" id="q2_4">
+                            <label for="q2_4">管理及其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-group">
+                    <label class="question-label">Q3. 年龄段<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q3" value="30岁及以下" id="q3_1" required>
+                            <label for="q3_1">30岁及以下</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="31–40岁" id="q3_2">
+                            <label for="q3_2">31–40岁</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="41–50岁" id="q3_3">
+                            <label for="q3_3">41–50岁</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" value="51岁及以上" id="q3_4">
+                            <label for="q3_4">51岁及以上</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-group">
+                    <label class="question-label">Q4. 您过去12个月的主要研究工作类型<span>多选(限3)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="计量/模型实证" id="q4_1">
+                            <label for="q4_1">计量/模型实证</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="政策分析与对策研究" id="q4_2">
+                            <label for="q4_2">政策分析与对策研究</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="产业研究/行业研究" id="q4_3">
+                            <label for="q4_3">产业研究/行业研究</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="区域经济/宏观分析" id="q4_4">
+                            <label for="q4_4">区域经济/宏观分析</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="文献综述与理论研究" id="q4_5">
+                            <label for="q4_5">文献综述与理论研究</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="数据整理与指标构建" id="q4_6">
+                            <label for="q4_6">数据整理与指标构建</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q4" value="其他" id="q4_7">
+                            <label for="q4_7">其他</label>
+                            <input type="text" name="q4_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="question-group">
+                    <label class="question-label">Q5. 您在科研工作中使用AI工具的总体水平<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q5" value="A_深度探索者" id="q5_1" required>
+                            <label for="q5_1"><strong>A 深度探索者：</strong>已系统使用AI工具，并在课题设计/研究范式上进行探索</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="B_工具使用者" id="q5_2">
+                            <label for="q5_2"><strong>B 工具使用者：</strong>在写作/检索/改稿等环节稳定使用</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="C_初步尝试者" id="q5_3">
+                            <label for="q5_3"><strong>C 初步尝试者：</strong>偶尔用，效果不稳定</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" value="D_观望者未使用者" id="q5_4">
+                            <label for="q5_4"><strong>D 观望者/未使用者：</strong>几乎不用或暂不考虑</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="question-group">
+                    <label class="question-label">Q6. 您过去1个月使用AI工具的频率<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q6" value="每天" id="q6_1" required>
+                            <label for="q6_1">每天</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="每周2–3次" id="q6_2">
+                            <label for="q6_2">每周2–3次</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="每周1次" id="q6_3">
+                            <label for="q6_3">每周1次</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="每月1–2次" id="q6_4">
+                            <label for="q6_4">每月1–2次</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" value="几乎不用" id="q6_5">
+                            <label for="q6_5">几乎不用</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. AI使用现状 -->
+            <div class="section">
+                <div class="section-title">B. AI使用现状</div>
+
+                <!-- Q7 -->
+                <div class="question-group">
+                    <label class="question-label">Q7. 您常用的AI工具/平台<span>多选(限5)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="ChatGPT" id="q7_1">
+                            <label for="q7_1">ChatGPT</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="Claude" id="q7_2">
+                            <label for="q7_2">Claude</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="Gemini等谷歌大模型" id="q7_3">
+                            <label for="q7_3">Gemini等谷歌大模型</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="通义千问" id="q7_4">
+                            <label for="q7_4">通义千问</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="文心一言" id="q7_5">
+                            <label for="q7_5">文心一言</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="Kimi" id="q7_6">
+                            <label for="q7_6">Kimi</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="讯飞星火" id="q7_7">
+                            <label for="q7_7">讯飞星火</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="Perplexity或同类检索式AI" id="q7_8">
+                            <label for="q7_8">Perplexity或同类检索式AI</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="本地模型（个人电脑部署）" id="q7_9">
+                            <label for="q7_9">本地模型（个人电脑部署）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="单位/合作方提供的AI能力" id="q7_10">
+                            <label for="q7_10">单位/合作方提供的AI能力（如有）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q7" value="其他" id="q7_11">
+                            <label for="q7_11">其他</label>
+                            <input type="text" name="q7_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="question-group">
+                    <label class="question-label">Q8. 您使用AI主要集中在哪些环节<span>多选(限6)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="选题与问题界定" id="q8_1">
+                            <label for="q8_1">选题与问题界定</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="文献检索与综述提纲" id="q8_2">
+                            <label for="q8_2">文献检索与综述提纲</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="数据/代码辅助" id="q8_3">
+                            <label for="q8_3">数据/代码辅助（清洗、统计、脚本、制图思路）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="写作结构与段落生成" id="q8_4">
+                            <label for="q8_4">写作结构与段落生成</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="语言润色与逻辑校对" id="q8_5">
+                            <label for="q8_5">语言润色与逻辑校对</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="事实核查与引用规范" id="q8_6">
+                            <label for="q8_6">事实核查与引用规范（核对出处、表述严谨性）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="内参/专报信息抓取与要点提炼" id="q8_7">
+                            <label for="q8_7">内参/专报信息抓取与要点提炼</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="PPT大纲与表达优化" id="q8_8">
+                            <label for="q8_8">PPT大纲与表达优化</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q8" value="其他" id="q8_9">
+                            <label for="q8_9">其他</label>
+                            <input type="text" name="q8_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="question-group">
+                    <label class="question-label">Q9. 您目前最常用的AI使用方式<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q9" value="直接问答获取结论" id="q9_1" required>
+                            <label for="q9_1">直接问答获取结论</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="提供材料总结改写" id="q9_2">
+                            <label for="q9_2">提供材料总结改写</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="生成初稿再深改" id="q9_3">
+                            <label for="q9_3">生成初稿再深改</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="按模板填充" id="q9_4">
+                            <label for="q9_4">按模板填充</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="多轮迭代" id="q9_5">
+                            <label for="q9_5">多轮迭代</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" value="几乎不用" id="q9_6">
+                            <label for="q9_6">几乎不用</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="question-group">
+                    <label class="question-label">Q10. 您对AI输出的信任程度<span>量表(1-5)</span></label>
+                    <div class="likert-scale">
+                        <div class="likert-item">
+                            <input type="radio" name="q10" value="1" id="q10_1" required>
+                        </div>
+                        <div class="likert-item">
+                            <input type="radio" name="q10" value="2" id="q10_2">
+                        </div>
+                        <div class="likert-item">
+                            <input type="radio" name="q10" value="3" id="q10_3">
+                        </div>
+                        <div class="likert-item">
+                            <input type="radio" name="q10" value="4" id="q10_4">
+                        </div>
+                        <div class="likert-item">
+                            <input type="radio" name="q10" value="5" id="q10_5">
+                        </div>
+                    </div>
+                    <div class="likert-labels">
+                        <span>1 很不信任</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>4</span>
+                        <span>5 很信任</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C. 任务压力 -->
+            <div class="section">
+                <div class="section-title">C. 任务压力</div>
+
+                <!-- Q11 -->
+                <div class="question-group">
+                    <label class="question-label">Q11. 过去12个月您承担的任务量<span>矩阵</span></label>
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>任务类型</th>
+                                <th>0</th>
+                                <th>1–2</th>
+                                <th>3–5</th>
+                                <th>6–10</th>
+                                <th>10+</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>论文</td>
+                                <td><input type="radio" name="q11_paper" value="0" required></td>
+                                <td><input type="radio" name="q11_paper" value="1-2"></td>
+                                <td><input type="radio" name="q11_paper" value="3-5"></td>
+                                <td><input type="radio" name="q11_paper" value="6-10"></td>
+                                <td><input type="radio" name="q11_paper" value="10+"></td>
+                            </tr>
+                            <tr>
+                                <td>课题申报</td>
+                                <td><input type="radio" name="q11_project" value="0" required></td>
+                                <td><input type="radio" name="q11_project" value="1-2"></td>
+                                <td><input type="radio" name="q11_project" value="3-5"></td>
+                                <td><input type="radio" name="q11_project" value="6-10"></td>
+                                <td><input type="radio" name="q11_project" value="10+"></td>
+                            </tr>
+                            <tr>
+                                <td>著作（专著或书稿章节）</td>
+                                <td><input type="radio" name="q11_book" value="0" required></td>
+                                <td><input type="radio" name="q11_book" value="1-2"></td>
+                                <td><input type="radio" name="q11_book" value="3-5"></td>
+                                <td><input type="radio" name="q11_book" value="6-10"></td>
+                                <td><input type="radio" name="q11_book" value="10+"></td>
+                            </tr>
+                            <tr>
+                                <td>内参与智库专报</td>
+                                <td><input type="radio" name="q11_report" value="0" required></td>
+                                <td><input type="radio" name="q11_report" value="1-2"></td>
+                                <td><input type="radio" name="q11_report" value="3-5"></td>
+                                <td><input type="radio" name="q11_report" value="6-10"></td>
+                                <td><input type="radio" name="q11_report" value="10+"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Q12 -->
+                <div class="question-group">
+                    <label class="question-label">Q12. 您最常遇到的时间压力任务<span>多选(限2)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q12" value="论文" id="q12_1">
+                            <label for="q12_1">论文</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q12" value="课题" id="q12_2">
+                            <label for="q12_2">课题</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q12" value="著作" id="q12_3">
+                            <label for="q12_3">著作</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q12" value="内参与智库专报" id="q12_4">
+                            <label for="q12_4">内参与智库专报</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q12" value="其他" id="q12_5">
+                            <label for="q12_5">其他</label>
+                            <input type="text" name="q12_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D. 四大任务痛点 -->
+            <div class="section">
+                <div class="section-title">D. 四大任务痛点</div>
+
+                <!-- Q13 -->
+                <div class="question-group">
+                    <label class="question-label">Q13. 论文写作中最耗时或最棘手的环节<span>多选(限2)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="选题与创新点凝练" id="q13_1">
+                            <label for="q13_1">选题与创新点凝练</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="文献综述与空白定位" id="q13_2">
+                            <label for="q13_2">文献综述与空白定位</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="数据与方法设计" id="q13_3">
+                            <label for="q13_3">数据与方法设计</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="结果解释与机制论证" id="q13_4">
+                            <label for="q13_4">结果解释与机制论证</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="图表与排版" id="q13_5">
+                            <label for="q13_5">图表与排版</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="润色与回应审稿" id="q13_6">
+                            <label for="q13_6">润色与回应审稿</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q13" value="其他" id="q13_7">
+                            <label for="q13_7">其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q14 -->
+                <div class="question-group">
+                    <label class="question-label">Q14. 课题申报中最耗时或最棘手的环节<span>多选(限2)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="政策价值表达" id="q14_1">
+                            <label for="q14_1">政策价值表达</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="述评与理论框架" id="q14_2">
+                            <label for="q14_2">述评与理论框架</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="技术路线与指标体系" id="q14_3">
+                            <label for="q14_3">技术路线与指标体系</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="创新与可行性" id="q14_4">
+                            <label for="q14_4">创新与可行性</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="进度与成果" id="q14_5">
+                            <label for="q14_5">进度与成果</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="排版与材料完整性" id="q14_6">
+                            <label for="q14_6">排版与材料完整性</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q14" value="其他" id="q14_7">
+                            <label for="q14_7">其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q15 -->
+                <div class="question-group">
+                    <label class="question-label">Q15. 著作写作中最耗时或最棘手的环节<span>多选(限2)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="全书结构衔接" id="q15_1">
+                            <label for="q15_1">全书结构衔接</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="长周期资料整理" id="q15_2">
+                            <label for="q15_2">长周期资料整理</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="论证深化" id="q15_3">
+                            <label for="q15_3">论证深化</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="跨章节一致性" id="q15_4">
+                            <label for="q15_4">跨章节一致性</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="引文管理" id="q15_5">
+                            <label for="q15_5">引文管理</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="出版规范" id="q15_6">
+                            <label for="q15_6">出版规范</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q15" value="其他" id="q15_7">
+                            <label for="q15_7">其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q16 -->
+                <div class="question-group">
+                    <label class="question-label">Q16. 内参与智库专报写作中最耗时或最棘手的环节<span>多选(限2)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="选题与问题界定" id="q16_1">
+                            <label for="q16_1">选题与问题界定</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="权威数据与事实核对" id="q16_2">
+                            <label for="q16_2">权威数据与事实核对</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="矛盾提炼与结构化表达" id="q16_3">
+                            <label for="q16_3">矛盾提炼与结构化表达</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="对策可行性" id="q16_4">
+                            <label for="q16_4">对策可行性</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="案例支撑" id="q16_5">
+                            <label for="q16_5">案例支撑</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="文风与报送格式" id="q16_6">
+                            <label for="q16_6">文风与报送格式</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q16" value="其他" id="q16_7">
+                            <label for="q16_7">其他</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q17 -->
+                <div class="question-group">
+                    <label class="question-label">Q17. 若院里提供支持，您希望优先支持的能力方向（排序题：选Top3并排序）<span>排序(选3)</span></label>
+                    <div class="ranking-container">
+                        <p style="margin: 0 0 var(--space-16) 0; font-size: 13px; color: var(--color-text-secondary);">
+                            请输入1-7，表示优先级（1最高）。仅需输入选中的3项</p>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_paper" placeholder="论文工作流支持" min="1" max="7">
+                            <label>论文工作流支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_project" placeholder="课题申报工作流支持" min="1" max="7">
+                            <label>课题申报工作流支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_book" placeholder="著作写作协同支持" min="1" max="7">
+                            <label>著作写作协同支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_report" placeholder="内参与智库专报快写快审支持" min="1" max="7">
+                            <label>内参与智库专报快写快审支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_data" placeholder="数据与图表支持" min="1" max="7">
+                            <label>数据与图表支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_cite" placeholder="引用与事实核查支持" min="1" max="7">
+                            <label>引用与事实核查支持</label>
+                        </div>
+                        <div class="ranking-item">
+                            <input type="number" name="q17_other" placeholder="其他" min="1" max="7">
+                            <label>其他</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. 生产力潜能测算 -->
+            <div class="section">
+                <div class="section-title">E. 生产力潜能测算</div>
+
+                <!-- Q18 -->
+                <div class="question-group">
+                    <label class="question-label">Q18. 论文：完成1万字左右初稿通常需要多久<span>矩阵</span></label>
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>未使用AI</th>
+                                <th>使用AI后预估</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1周内</td>
+                                <td><input type="radio" name="q18_without" value="1week" required></td>
+                                <td><input type="radio" name="q18_with" value="1week" required></td>
+                            </tr>
+                            <tr>
+                                <td>2周</td>
+                                <td><input type="radio" name="q18_without" value="2weeks"></td>
+                                <td><input type="radio" name="q18_with" value="2weeks"></td>
+                            </tr>
+                            <tr>
+                                <td>3–4周</td>
+                                <td><input type="radio" name="q18_without" value="3-4weeks"></td>
+                                <td><input type="radio" name="q18_with" value="3-4weeks"></td>
+                            </tr>
+                            <tr>
+                                <td>1–2月</td>
+                                <td><input type="radio" name="q18_without" value="1-2months"></td>
+                                <td><input type="radio" name="q18_with" value="1-2months"></td>
+                            </tr>
+                            <tr>
+                                <td>2月以上</td>
+                                <td><input type="radio" name="q18_without" value="2months+"></td>
+                                <td><input type="radio" name="q18_with" value="2months+"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Q19 -->
+                <div class="question-group">
+                    <label class="question-label">Q19. 课题：完成省部级及以上申报书从构思到定稿通常需要多久<span>矩阵</span></label>
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>未使用AI</th>
+                                <th>使用AI后预估</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1周内</td>
+                                <td><input type="radio" name="q19_without" value="1week" required></td>
+                                <td><input type="radio" name="q19_with" value="1week" required></td>
+                            </tr>
+                            <tr>
+                                <td>2–3周</td>
+                                <td><input type="radio" name="q19_without" value="2-3weeks"></td>
+                                <td><input type="radio" name="q19_with" value="2-3weeks"></td>
+                            </tr>
+                            <tr>
+                                <td>1月</td>
+                                <td><input type="radio" name="q19_without" value="1month"></td>
+                                <td><input type="radio" name="q19_with" value="1month"></td>
+                            </tr>
+                            <tr>
+                                <td>2–3月</td>
+                                <td><input type="radio" name="q19_without" value="2-3months"></td>
+                                <td><input type="radio" name="q19_with" value="2-3months"></td>
+                            </tr>
+                            <tr>
+                                <td>3月以上</td>
+                                <td><input type="radio" name="q19_without" value="3months+"></td>
+                                <td><input type="radio" name="q19_with" value="3months+"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Q20 -->
+                <div class="question-group">
+                    <label class="question-label">Q20. 著作：完成1–2万字章节初稿通常需要多久<span>矩阵</span></label>
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>未使用AI</th>
+                                <th>使用AI后预估</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1周内</td>
+                                <td><input type="radio" name="q20_without" value="1week" required></td>
+                                <td><input type="radio" name="q20_with" value="1week" required></td>
+                            </tr>
+                            <tr>
+                                <td>2–3周</td>
+                                <td><input type="radio" name="q20_without" value="2-3weeks"></td>
+                                <td><input type="radio" name="q20_with" value="2-3weeks"></td>
+                            </tr>
+                            <tr>
+                                <td>1月</td>
+                                <td><input type="radio" name="q20_without" value="1month"></td>
+                                <td><input type="radio" name="q20_with" value="1month"></td>
+                            </tr>
+                            <tr>
+                                <td>2–3月</td>
+                                <td><input type="radio" name="q20_without" value="2-3months"></td>
+                                <td><input type="radio" name="q20_with" value="2-3months"></td>
+                            </tr>
+                            <tr>
+                                <td>3月以上</td>
+                                <td><input type="radio" name="q20_without" value="3months+"></td>
+                                <td><input type="radio" name="q20_with" value="3months+"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Q21 -->
+                <div class="question-group">
+                    <label class="question-label">Q21. 内参与智库专报：完成3000字左右初稿通常需要多久<span>矩阵</span></label>
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>时间</th>
+                                <th>未使用AI</th>
+                                <th>使用AI后预估</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>当天</td>
+                                <td><input type="radio" name="q21_without" value="same-day" required></td>
+                                <td><input type="radio" name="q21_with" value="same-day" required></td>
+                            </tr>
+                            <tr>
+                                <td>1–2天</td>
+                                <td><input type="radio" name="q21_without" value="1-2days"></td>
+                                <td><input type="radio" name="q21_with" value="1-2days"></td>
+                            </tr>
+                            <tr>
+                                <td>3–5天</td>
+                                <td><input type="radio" name="q21_without" value="3-5days"></td>
+                                <td><input type="radio" name="q21_with" value="3-5days"></td>
+                            </tr>
+                            <tr>
+                                <td>1周</td>
+                                <td><input type="radio" name="q21_without" value="1week"></td>
+                                <td><input type="radio" name="q21_with" value="1week"></td>
+                            </tr>
+                            <tr>
+                                <td>2周以上</td>
+                                <td><input type="radio" name="q21_without" value="2weeks+"></td>
+                                <td><input type="radio" name="q21_with" value="2weeks+"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- F. 阻碍与赋能机制 -->
+            <div class="section">
+                <div class="section-title">F. 阻碍与赋能机制</div>
+
+                <!-- Q22 -->
+                <div class="question-group">
+                    <label class="question-label">Q22. 您在使用AI过程中遇到的主要障碍<span>多选(限3)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="不会提问/表达需求" id="q22_1">
+                            <label for="q22_1">不会提问/表达需求</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="输出不稳定" id="q22_2">
+                            <label for="q22_2">输出不稳定</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="缺模板与范式" id="q22_3">
+                            <label for="q22_3">缺模板与范式</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="合规边界不清" id="q22_4">
+                            <label for="q22_4">合规边界不清</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="引用核查不足" id="q22_5">
+                            <label for="q22_5">引用核查不足</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="缺内部资料入口" id="q22_6">
+                            <label for="q22_6">缺内部资料入口</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q22" value="其他" id="q22_7">
+                            <label for="q22_7">其他</label>
+                            <input type="text" name="q22_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q23 -->
+                <div class="question-group">
+                    <label class="question-label">Q23. 为了更好赋能四大任务，院里优先建设哪些机制最有效<span>多选(限3)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="本地或内网知识库与检索" id="q23_1">
+                            <label for="q23_1">本地或内网知识库与检索（政策、统计口径、案例、历年内参/专报等）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="四大任务提示词模板库与SOP工作流" id="q23_2">
+                            <label for="q23_2">四大任务提示词模板库与SOP工作流</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="引用与事实核查工具链" id="q23_3">
+                            <label for="q23_3">引用与事实核查工具链（可追溯、可复核）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="数据处理/制图/代码助手示例库" id="q23_4">
+                            <label for="q23_4">数据处理/制图/代码助手示例库</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="AI门诊式辅导" id="q23_5">
+                            <label for="q23_5">AI门诊式辅导（带材料拆解到可用稿）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="小范围试点场景" id="q23_6">
+                            <label for="q23_6">小范围试点场景（沉淀方法论再推广）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="合规使用指引与脱敏操作手册" id="q23_7">
+                            <label for="q23_7">合规使用指引与脱敏操作手册（明确边界与流程）</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q23" value="其他" id="q23_8">
+                            <label for="q23_8">其他</label>
+                            <input type="text" name="q23_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- G. 工作坊分层与主题 -->
+            <div class="section">
+                <div class="section-title">G. 工作坊分层与主题</div>
+
+                <!-- Q24 -->
+                <div class="question-group">
+                    <label class="question-label">Q24. 您更希望参加哪种层级的工作坊<span>单选</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="radio" name="q24" value="入门" id="q24_1" required>
+                            <label for="q24_1">入门</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q24" value="进阶" id="q24_2">
+                            <label for="q24_2">进阶</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q24" value="探索" id="q24_3">
+                            <label for="q24_3">探索</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q25 -->
+                <div class="question-group">
+                    <label class="question-label">Q25. 您最希望优先开展的工作坊主题<span>多选(限3)</span></label>
+                    <div class="options-container">
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="论文全流程" id="q25_1">
+                            <label for="q25_1">论文全流程</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="课题全流程" id="q25_2">
+                            <label for="q25_2">课题全流程</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="著作协同与一致性" id="q25_3">
+                            <label for="q25_3">著作协同与一致性</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="内参专报快写快审" id="q25_4">
+                            <label for="q25_4">内参专报快写快审</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="引用核查" id="q25_5">
+                            <label for="q25_5">引用核查</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="本地知识库共建" id="q25_6">
+                            <label for="q25_6">本地知识库共建</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="数据与可视化" id="q25_7">
+                            <label for="q25_7">数据与可视化</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="q25" value="其他" id="q25_8">
+                            <label for="q25_8">其他</label>
+                            <input type="text" name="q25_other" placeholder="请说明"
+                                style="margin-left: var(--space-12); margin-top: var(--space-8);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提交按钮 -->
+            <div class="button-group">
+                <button type="button" class="btn-secondary" onclick="resetForm()">重置</button>
+                <button type="submit" class="btn-primary">提交问卷</button>
+                <button type="button" class="btn-primary" style="background-color: #666;"
+                    onclick="shareQR()">分享问卷</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 分享模态框 -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <h2>分享问卷</h2>
+            <p>扫描二维码或复制链接分享给他人：</p>
+
+            <div class="qr-code-container">
+                <img id="qrCode" alt="问卷二维码">
+            </div>
+
+            <div style="margin: var(--space-16) 0;">
+                <p style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: var(--space-8);">问卷链接：</p>
+                <input type="text" id="surveyLink" style="margin-bottom: var(--space-12);" readonly>
+                <button type="button" class="btn-primary copy-button" onclick="copyLink()">复制链接</button>
+            </div>
+
+            <div class="success-message" id="copySuccess">✓ 已复制到剪贴板</div>
+
+            <button type="button" class="btn-secondary copy-button" onclick="closeModal()"
+                style="background-color: #f0f0f0; margin-top: var(--space-16);">关闭</button>
+        </div>
+    </div>
+
+    <div class="admin-link">
+        <a href="admin.html" target="_blank">📊 管理员入口</a>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+
+    <script>
+        // Firebase 配置 - 请替换为你的 Firebase 项目信息
+        const firebaseConfig = {
+            apiKey: "AIzaSyDxE5F6G7H8I9J0K1L2M3N4O5P6Q7R8S9T",
+            authDomain: "ai-survey-2025.firebaseapp.com",
+            databaseURL: "https://ai-survey-2025-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "ai-survey-2025",
+            storageBucket: "ai-survey-2025.appspot.com",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:abcdef123456"
+        };
+
+
+        // 初始化 Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // 问卷表单处理
+        const form = document.getElementById('surveyForm');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // 跟踪表单进度
+        function updateProgress() {
+            const totalFields = form.querySelectorAll('input[required], input[type="radio"][name], input[type="checkbox"][name]').length;
+            const filledFields = form.querySelectorAll('input[required]:checked, input[type="radio"]:checked, input[type="checkbox"]:checked').length;
+
+            const percentage = (filledFields / totalFields) * 100;
+            progressFill.style.width = Math.min(percentage, 100) + '%';
+            progressText.textContent = filledFields + '/' + totalFields;
+        }
+
+        // 表单变化监听
+        form.addEventListener('change', updateProgress);
+        form.addEventListener('input', updateProgress);
+
+        // 表单提交
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // 验证多选和排序题的限制
+            if (!validateForm()) {
+                return;
+            }
+
+            // 收集表单数据
+            const formData = collectFormData();
+
+            // 生成唯一ID
+            const responseId = 'response_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+            try {
+                // 保存到 Firebase
+                await db.ref('responses/' + responseId).set({
+                    timestamp: firebase.database.ServerValue.TIMESTAMP,
+                    data: formData
+                });
+
+                // 显示成功信息
+                showSuccess();
+                form.reset();
+                updateProgress();
+            } catch (error) {
+                showError('提交失败：' + error.message);
+            }
+        });
+
+        function validateForm() {
+            // Q4 多选检查（限3）
+            const q4Checked = form.querySelectorAll('input[name="q4"]:checked').length;
+            if (q4Checked > 3) {
+                showError('Q4 最多选择3项');
+                return false;
+            }
+
+            // Q7 多选检查（限5）
+            const q7Checked = form.querySelectorAll('input[name="q7"]:checked').length;
+            if (q7Checked > 5) {
+                showError('Q7 最多选择5项');
+                return false;
+            }
+
+            // Q8 多选检查（限6）
+            const q8Checked = form.querySelectorAll('input[name="q8"]:checked').length;
+            if (q8Checked > 6) {
+                showError('Q8 最多选择6项');
+                return false;
+            }
+
+            // Q12 多选检查（限2）
+            const q12Checked = form.querySelectorAll('input[name="q12"]:checked').length;
+            if (q12Checked > 2) {
+                showError('Q12 最多选择2项');
+                return false;
+            }
+
+            // Q13 多选检查（限2）
+            const q13Checked = form.querySelectorAll('input[name="q13"]:checked').length;
+            if (q13Checked > 2) {
+                showError('Q13 最多选择2项');
+                return false;
+            }
+
+            // Q14 多选检查（限2）
+            const q14Checked = form.querySelectorAll('input[name="q14"]:checked').length;
+            if (q14Checked > 2) {
+                showError('Q14 最多选择2项');
+                return false;
+            }
+
+            // Q15 多选检查（限2）
+            const q15Checked = form.querySelectorAll('input[name="q15"]:checked').length;
+            if (q15Checked > 2) {
+                showError('Q15 最多选择2项');
+                return false;
+            }
+
+            // Q16 多选检查（限2）
+            const q16Checked = form.querySelectorAll('input[name="q16"]:checked').length;
+            if (q16Checked > 2) {
+                showError('Q16 最多选择2项');
+                return false;
+            }
+
+            // Q22 多选检查（限3）
+            const q22Checked = form.querySelectorAll('input[name="q22"]:checked').length;
+            if (q22Checked > 3) {
+                showError('Q22 最多选择3项');
+                return false;
+            }
+
+            // Q23 多选检查（限3）
+            const q23Checked = form.querySelectorAll('input[name="q23"]:checked').length;
+            if (q23Checked > 3) {
+                showError('Q23 最多选择3项');
+                return false;
+            }
+
+            // Q25 多选检查（限3）
+            const q25Checked = form.querySelectorAll('input[name="q25"]:checked').length;
+            if (q25Checked > 3) {
+                showError('Q25 最多选择3项');
+                return false;
+            }
+
+            // Q17 排序检查
+            const q17Values = [];
+            document.querySelectorAll('input[name^="q17_"]').forEach(input => {
+                if (input.value) {
+                    q17Values.push(input.value);
+                }
+            });
+            const q17Unique = new Set(q17Values);
+            if (q17Unique.size !== q17Values.length && q17Values.length > 0) {
+                showError('Q17 排序值不能重复');
+                return false;
+            }
+
+            return true;
+        }
+
+        function collectFormData() {
+            const data = {};
+            const formElements = form.querySelectorAll('input, textarea, select');
+
+            formElements.forEach(element => {
+                if (element.name) {
+                    if (element.type === 'checkbox') {
+                        if (!data[element.name]) {
+                            data[element.name] = [];
+                        }
+                        if (element.checked) {
+                            data[element.name].push(element.value);
+                        }
+                    } else if (element.type === 'radio') {
+                        if (element.checked) {
+                            data[element.name] = element.value;
+                        }
+                    } else if (element.value) {
+                        data[element.name] = element.value;
+                    }
+                }
+            });
+
+            return data;
+        }
+
+        function showSuccess() {
+            const container = document.querySelector('.container');
+            const successDiv = document.createElement('div');
+            successDiv.style.cssText = `
+                background-color: #4caf50;
+                color: white;
+                padding: 16px;
+                border-radius: 8px;
+                margin-bottom: 16px;
+                text-align: center;
+                font-weight: 600;
+            `;
+            successDiv.textContent = '✓ 问卷提交成功！感谢您的参与。';
+            container.insertBefore(successDiv, container.firstChild);
+
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        function resetForm() {
+            form.reset();
+            updateProgress();
+        }
+
+        function shareQR() {
+            const currentUrl = window.location.href;
+            document.getElementById('surveyLink').value = currentUrl;
+
+            // 生成二维码
+            const qrContainer = document.getElementById('qrCode');
+            qrContainer.parentElement.innerHTML = '<div id="qrcode"></div>';
+
+            new QRCode(document.getElementById('qrcode'), {
+                text: currentUrl,
+                width: 300,
+                height: 300,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        function copyLink() {
+            const link = document.getElementById('surveyLink');
+            link.select();
+            document.execCommand('copy');
+
+            document.getElementById('copySuccess').classList.add('show');
+            setTimeout(() => {
+                document.getElementById('copySuccess').classList.remove('show');
+            }, 2000);
+        }
+
+        // 页面加载时初始化
+        window.addEventListener('load', updateProgress);
+    </script>
+</body>
+
+</html>
